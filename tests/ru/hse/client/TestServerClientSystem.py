@@ -1,24 +1,41 @@
 import os
 import time
-import socket
 import pytest
+import requests
+from unittest.mock import Mock, patch
 from subprocess import Popen, PIPE, STDOUT, TimeoutExpired
 import shutil
 from pathlib import Path
 from uuid import uuid4
 
 from ru.hse.client.Client import Client
+from ru.hse.OperationResponse import OperationResponse
 
 
-def _wait_port(host: str, port: int, timeout_s: float = 10.0) -> None:
-    deadline = time.time() + timeout_s
-    while time.time() < deadline:
+def _wait_server(base_url: str, timeout_s: float = 10.0) -> None:
+    deadline = time.monotonic() + timeout_s
+    last_status = "no response"
+    while time.monotonic() < deadline:
         try:
-            with socket.create_connection((host, port), timeout=0.3):
-                return
-        except OSError:
-            time.sleep(0.1)
-    raise RuntimeError(f"Server did not start on {host}:{port} within {timeout_s}s")
+            response = requests.post(
+                f"{base_url}/account/balance",
+                json={"login": "__readiness_probe__", "session": -1, "amount": 0.0},
+                timeout=0.5,
+            )
+            try:
+                result = OperationResponse.from_string(response.text)
+                if (
+                    response.status_code == 200
+                    and result.code == OperationResponse.NOT_LOGGED
+                ):
+                    return
+                last_status = f"HTTP {response.status_code}, response {response.text}"
+            finally:
+                response.close()
+        except requests.RequestException as error:
+            last_status = str(error)
+        time.sleep(0.1)
+    raise RuntimeError(f"Server API did not become ready at {base_url}: {last_status}")
 
 
 class TestServerClientSystem:
@@ -46,7 +63,7 @@ class TestServerClientSystem:
                 text=True,
             )
             try:
-                _wait_port("127.0.0.1", 7000, timeout_s=12)
+                _wait_server("http://127.0.0.1:7000", timeout_s=12)
                 yield "local-server"
             finally:
                 try:
@@ -103,3 +120,22 @@ class TestServerClientSystem:
         assert account.active_session is not None
 
         self.client.logout(account)
+
+
+@pytest.mark.parametrize("first_status,first_body", [(404, "Not found"), (200, "0")])
+def test_readiness_waits_for_a_registered_api_route(first_status, first_body):
+    first_response = Mock(status_code=first_status, text=first_body)
+    ready_response = Mock(status_code=200, text="2|1|No such session")
+    with (
+        patch(
+            __name__ + ".requests.post", side_effect=[first_response, ready_response]
+        ) as post,
+        patch(__name__ + ".time.sleep") as sleep,
+    ):
+        _wait_server("http://server.test", timeout_s=2)
+    assert post.call_count == 2
+    assert post.call_args.kwargs["timeout"] == 0.5
+    assert post.call_args.kwargs["json"]["session"] == -1
+    sleep.assert_called_once_with(0.1)
+    first_response.close.assert_called_once()
+    ready_response.close.assert_called_once()
