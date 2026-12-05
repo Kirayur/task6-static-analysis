@@ -1,0 +1,13 @@
+SLF4J(W): Class path contains multiple SLF4J providers.
+SLF4J(W): Found provider [ch.qos.logback.classic.spi.LogbackServiceProvider@55fe41ea]
+SLF4J(W): Found provider [org.slf4j.simple.SimpleServiceProvider@fbd1f6]
+SLF4J(W): See https://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J(I): Actual provider is of type [ch.qos.logback.classic.spi.LogbackServiceProvider@55fe41ea]
+16:30:00.773 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+16:30:01.030 [main] INFO  com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Driver does not support get/set network timeout for connections. (feature not supported)
+16:30:01.031 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.hsqldb.jdbc.JDBCConnection@5dd91bca
+16:30:01.032 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+Тестовые данные добавлены.
+REGISTER session=0
+LOGOUT succeeded for session=0
+ZERO SESSION CONFIRMED AGAINST ORIGINAL SERVER LOGIC

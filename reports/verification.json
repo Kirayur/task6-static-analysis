@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-05",
+  "original_zip_sha256": "84a7a2aa5be8a093801d93ea0c3b35072cbbac4478111eeedfc7cd2ebb4aab45",
+  "baseline_sha256": "ce833a43ecf48a69d70f2fcd099c8fe5e8daefe72b4c8ea7abed8248ad52264f",
+  "original_assertions_total": 142,
+  "original_assertion_conditions_unchanged": 140,
+  "original_assertion_conditions_corrected_to_allow_session_zero": 2,
+  "original_assertions_removed": 0,
+  "unchanged_files": [
+    "pytest.ini",
+    "requirements.txt",
+    "server/*"
+  ],
+  "pyrefly_config_change": "bad-override-param-name=true -> bad-param-name-override=true; all other settings unchanged",
+  "original_test_cases": 71,
+  "new_regression_cases": 27,
+  "total_test_cases": 98,
+  "unit_result": "96 passed",
+  "full_result": "98 passed in 6.29s; no skips, no failures, both Java HTTP tests passed",
+  "required_exit_codes": {
+    "1. black: форматирование": "0",
+    "2. flake8: стиль и базовые ошибки": "0",
+    "3. flake8-cognitive-complexity: порог 7": "0",
+    "4. pyrefly: типы": "0",
+    "5. vulture: мёртвый код src": "0",
+    "6. bandit: безопасность src": "0",
+    "7. pytest: все тесты": "0"
+  },
+  "overall_exit_code": 0,
+  "versions": {
+    "black": "25.1.0",
+    "flake8": "7.3.0",
+    "flake8-cognitive-complexity": "0.1.0",
+    "pyrefly": "0.40.0",
+    "vulture": "2.14",
+    "bandit": "1.8.6",
+    "pytest": "8.1.1",
+    "requests": "2.32.5",
+    "javaobj-py3": "0.4.4"
+  },
+  "additional_vulture_tests_findings": 91,
+  "additional_bandit_tests_findings": 218,
+  "additional_bandit_tests_by_rule": {
+    "B404": 2,
+    "B603": 1,
+    "B101": 182,
+    "B105": 32,
+    "B403": 1
+  },
+  "max_cognitive_complexity": 6,
+  "github_actions": "Workflow supplied, not yet run on GitHub; owner publishes manually",
+  "runner_failure_propagation": "Verified exit 4 stops later mandatory steps; killed Black -15 becomes nonzero 143",
+  "verified_project_directory": "/home/kira/Рабочий стол/transformer/Task6_solution",
+  "logs_provenance": "Generated again by running the checks from the directory above; no path replacement in check output"
+}

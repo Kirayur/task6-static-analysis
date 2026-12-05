@@ -1,0 +1,45 @@
+$ /home/kira/Рабочий стол/transformer/Task6_solution/.venv/bin/python -m black --check --diff scripts/capture_baseline.py
+All done! ✨ 🍰 ✨
+1 file would be left unchanged.
+$ /home/kira/Рабочий стол/transformer/Task6_solution/.venv/bin/python -m black --check --diff scripts/check_black.py
+All done! ✨ 🍰 ✨
+1 file would be left unchanged.
+$ /home/kira/Рабочий стол/transformer/Task6_solution/.venv/bin/python -m black --check --diff scripts/run_checks.py
+All done! ✨ 🍰 ✨
+1 file would be left unchanged.
+$ /home/kira/Рабочий стол/transformer/Task6_solution/.venv/bin/python -m black --check --diff src/ru/__init__.py
+All done! ✨ 🍰 ✨
+1 file would be left unchanged.
+$ /home/kira/Рабочий стол/transformer/Task6_solution/.venv/bin/python -m black --check --diff src/ru/hse/Account.py
+All done! ✨ 🍰 ✨
+1 file would be left unchanged.
+$ /home/kira/Рабочий стол/transformer/Task6_solution/.venv/bin/python -m black --check --diff src/ru/hse/IAccountDataSource.py
+All done! ✨ 🍰 ✨
+1 file would be left unchanged.
+$ /home/kira/Рабочий стол/transformer/Task6_solution/.venv/bin/python -m black --check --diff src/ru/hse/IAuthorizationSource.py
+All done! ✨ 🍰 ✨
+1 file would be left unchanged.
+$ /home/kira/Рабочий стол/transformer/Task6_solution/.venv/bin/python -m black --check --diff src/ru/hse/OperationException.py
+All done! ✨ 🍰 ✨
+1 file would be left unchanged.
+$ /home/kira/Рабочий стол/transformer/Task6_solution/.venv/bin/python -m black --check --diff src/ru/hse/OperationResponse.py
+All done! ✨ 🍰 ✨
+1 file would be left unchanged.
+$ /home/kira/Рабочий стол/transformer/Task6_solution/.venv/bin/python -m black --check --diff src/ru/hse/__init__.py
+All done! ✨ 🍰 ✨
+1 file would be left unchanged.
+$ /home/kira/Рабочий стол/transformer/Task6_solution/.venv/bin/python -m black --check --diff src/ru/hse/client/AccountManager.py
+All done! ✨ 🍰 ✨
+1 file would be left unchanged.
+$ /home/kira/Рабочий стол/transformer/Task6_solution/.venv/bin/python -m black --check --diff src/ru/hse/client/ApiClient.py
+All done! ✨ 🍰 ✨
+1 file would be left unchanged.
+$ /home/kira/Рабочий стол/transformer/Task6_solution/.venv/bin/python -m black --check --diff src/ru/hse/client/Client.py
+All done! ✨ 🍰 ✨
+1 file would be left unchanged.
+$ /home/kira/Рабочий стол/transformer/Task6_solution/.venv/bin/python -m black --check --diff src/ru/hse/client/__init__.py
+All done! ✨ 🍰 ✨
+1 file would be left unchanged.
+$ /home/kira/Рабочий стол/transformer/Task6_solution/.venv/bin/python -m black --check --diff vulture_whitelist.py
+All done! ✨ 🍰 ✨
+1 file would be left unchanged.

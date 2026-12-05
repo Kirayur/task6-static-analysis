@@ -1,0 +1,58 @@
+name: Static analysis and tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Clear generated reports from checkout
+        run: |
+          rm -f reports/before.md reports/static-analysis.md reports/comparison.md
+          rm -rf reports/before_logs reports/static-analysis_logs
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Set up Java for system tests
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Capture actual diagnostics of archived original code
+        run: python scripts/capture_baseline.py
+
+      - name: Run ordered checks and write Markdown report
+        run: python scripts/run_checks.py
+
+      - name: Upload report and complete logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: static-analysis-report
+          path: |
+            reports/before.md
+            reports/before_logs/
+            reports/static-analysis.md
+            reports/static-analysis_logs/
+            reports/comparison.md
+          if-no-files-found: error
